@@ -1,0 +1,11 @@
+services:
+  finmail:
+    build: .
+    env_file: .env
+    environment:
+      # Keep the database on the mounted volume so state survives rebuilds.
+      DB_PATH: /data/finmail.db
+      TZ: Asia/Jakarta
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

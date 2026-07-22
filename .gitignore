@@ -1,0 +1,18 @@
+# Secrets — never commit credentials.
+.env
+
+# Local databases (root = legacy backup, data/ = Docker volume).
+*.db
+*.db-wal
+*.db-shm
+data/
+
+# Build artifacts ("/" anchors to repo root so cmd/finmail/ stays tracked).
+bin/
+/finmail
+
+# Local AI assistant context — not part of the public repo.
+CLAUDE.md
+
+# OS noise.
+.DS_Store
